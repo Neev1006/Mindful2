@@ -4,7 +4,7 @@ const cors = require('cors');
 const pool = require('./src/config/db');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 6573;
 
 app.use(cors({
   origin: ['http://localhost:5173', 'http://localhost:3000'],
@@ -30,9 +30,12 @@ pool.query(`
 // Routes
 const authRoutes = require('./src/routes/auth.routes');
 const codeGrindRoutes = require('./src/routes/codegrind.routes');
+const planRoutes = require('./src/routes/planRoutes')
 
 app.use('/api/auth', authRoutes);
 app.use('/api/code_grind', codeGrindRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/plan", planRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
